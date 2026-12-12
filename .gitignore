@@ -1,0 +1,19 @@
+# Local secrets and runtime data
+api-token
+admin-token
+*.env
+.env*
+morning_brief.json
+cmd_config.json
+server.toml
+login-qr*.png
+
+# Generated outputs & caches
+output/
+morning_briefs/
+__pycache__/
+*.py[cod]
+*.bak
+.DS_Store
+
+data/

@@ -1,0 +1,116 @@
+{
+  "_comment": "脱敏配置参考：请将此文件中的 YOUR_* 占位符替换为你的真实密钥，然后合并进 AstrBot 的 data/cmd_config.json",
+  "provider_sources": [
+    {
+      "id": "deepseek",
+      "provider": "deepseek",
+      "type": "openai_chat_completion",
+      "provider_type": "chat_completion",
+      "enable": true,
+      "key": [
+        "YOUR_DEEPSEEK_API_KEY"
+      ],
+      "api_base": "https://api.deepseek.com/v1",
+      "timeout": 120,
+      "proxy": "",
+      "custom_headers": {}
+    },
+    {
+      "id": "ark_vision",
+      "provider": "openai",
+      "type": "openai_chat_completion",
+      "provider_type": "chat_completion",
+      "enable": true,
+      "key": [
+        "YOUR_VOLCENGINE_ARK_API_KEY"
+      ],
+      "api_base": "https://ark.cn-beijing.volces.com/api/v3",
+      "timeout": 120,
+      "proxy": "",
+      "custom_headers": {}
+    }
+  ],
+  "provider": [
+    {
+      "id": "deepseek/deepseek-chat",
+      "provider_source_id": "deepseek",
+      "type": "openai_chat_completion",
+      "provider_type": "chat_completion",
+      "enable": true,
+      "model": "deepseek-chat"
+    },
+    {
+      "id": "ark_vision/doubao-seed-2-1-lite-260915",
+      "provider_source_id": "ark_vision",
+      "type": "openai_chat_completion",
+      "provider_type": "chat_completion",
+      "enable": true,
+      "model": "doubao-seed-2-1-lite-260915"
+    },
+    {
+      "id": "volcengine_tts",
+      "type": "volcengine_tts",
+      "provider": "volcengine",
+      "provider_type": "text_to_speech",
+      "enable": true,
+      "api_key": "YOUR_VOLCENGINE_SPEECH_ACCESS_TOKEN",
+      "appid": "YOUR_VOLCENGINE_SPEECH_APP_ID",
+      "volcengine_cluster": "seed-tts-2.0",
+      "volcengine_voice_type": "zh_female_vv_uranus_bigtts",
+      "volcengine_speed_ratio": 1.0,
+      "api_base": "https://openspeech.bytedance.com/api/v3/tts/unidirectional",
+      "timeout": 20
+    },
+    {
+      "id": "deepseek_stt",
+      "type": "deepseek_stt_api",
+      "provider": "deepseek",
+      "provider_type": "speech_to_text",
+      "enable": true,
+      "api_key": "YOUR_DEEPSEEK_API_KEY",
+      "api_base": "https://api.deepseek.com/v1",
+      "timeout": 60
+    }
+  ],
+  "provider_settings": {
+    "enable": true,
+    "default_image_caption_provider_id": "ark_vision/doubao-seed-2-1-lite-260915",
+    "image_caption_prompt": "请用简洁准确的中文描述这张图片的内容。如果图中有文字（如药盒说明、截图、通知、商品标签等），请把关键文字准确提取出来。",
+    "web_search": true,
+    "websearch_provider": "anysearch",
+    "websearch_anysearch_key": []
+  },
+  "provider_stt_settings": {
+    "enable": true,
+    "provider_id": "deepseek_stt"
+  },
+  "provider_tts_settings": {
+    "enable": true,
+    "provider_id": "volcengine_tts",
+    "dual_output": false,
+    "use_file_service": false,
+    "trigger_probability": 0.25
+  },
+  "platform": [
+    {
+      "id": "wechat_family_bot",
+      "type": "wechat_native",
+      "enable": true,
+      "server_url": "http://127.0.0.1:6174",
+      "account_id": "YOUR_WX_ACCOUNT_ID",
+      "token": "",
+      "token_file": "/path/to/wechat-native/api-token",
+      "enable_private_reply": true,
+      "enable_media": true,
+      "group_reply_mode": "mention",
+      "group_reply_style": "mention",
+      "enable_group_red_packet_reply": true,
+      "allowed_groups": [],
+      "unique_session": false,
+      "enable_group_summary": true,
+      "enable_history_tools": true,
+      "summary_max_messages": 200,
+      "summary_window_minutes": 180
+    }
+  ]
+}

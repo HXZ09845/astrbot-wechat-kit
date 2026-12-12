@@ -1,0 +1,26 @@
+name: Verify Kit
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Compile Python scripts and patches
+        run: |
+          python3 -m py_compile scripts/family_morning_brief.py patches/apply_volcengine_v3_patch.py patches/volcengine_tts_v3.py
+      - name: Validate JSON templates
+        run: |
+          python3 -c 'import json, glob; [json.load(open(p, encoding="utf-8")) for p in glob.glob("config/*.json")]'
+      - name: Check CLI help runs cleanly
+        run: |
+          python3 scripts/family_morning_brief.py --help
+          python3 patches/apply_volcengine_v3_patch.py --help

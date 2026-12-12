@@ -1,0 +1,23 @@
+{
+  "bot_name": "小管家",
+  "cities": [
+    {
+      "name": "北京",
+      "short": "北京",
+      "tag": "家里",
+      "lat": 39.904,
+      "lon": 116.407
+    },
+    {
+      "name": "上海",
+      "short": "上海",
+      "tag": "外地",
+      "lat": 31.230,
+      "lon": 121.474
+    }
+  ],
+  "wx_server": "http://127.0.0.1:6174",
+  "wx_account": "family-bot",
+  "wx_token_file": "/path/to/wechat-native/api-token",
+  "chrome_bin": "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
+}
