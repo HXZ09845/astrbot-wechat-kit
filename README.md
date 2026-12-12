@@ -1,21 +1,16 @@
 # astrbot-wechat-kit
 
-> 基于 [AstrBot](https://github.com/AstrBotDevs/AstrBot) 与 [WeChat Native](https://github.com/neozhu/astrbot-plugin-wechat-native) 的个人/家庭微信 AI 管家实战套件：免 Docker 在 macOS 跑通群聊 `@` 回复、微信原生语音条（豆包 V3 适配补丁）、看图识字、联网搜索与每日双城早安长图。
+> 我基于 [AstrBot](https://github.com/AstrBotDevs/AstrBot) 与 [WeChat Native](https://github.com/neozhu/astrbot-plugin-wechat-native) 搭建个人/家庭微信 AI 管家的**实战配置、豆包 V3 语音补丁与每日早安长图工具包**（macOS 免 Docker 实测通过）。
 
 ![每日家庭早安长图示例（北京 × 上海）](assets/morning-brief-demo.png)
 
-> 上图仅为本套件内置的「每日早安长图」扩展功能示例（以北京 × 上海为例）；完整能力同时包含 **微信文字聊天、发原生语音条、听懂微信语音、看图识字、实时联网与群聊总结**。
+## 这份仓库里什么是原创/增量内容？
 
-## 这个仓库解决了什么问题？
+底层机器人框架和微信协议全部来自上游开源项目（[AstrBot](https://github.com/AstrBotDevs/AstrBot)、[astrbot-plugin-wechat-native](https://github.com/neozhu/astrbot-plugin-wechat-native)、[agent-wechat](https://github.com/thisnick/agent-wechat)）。本仓库只聚焦我在实际落地过程中自己补齐的 **3 块增量产出**：
 
-很多人想给家人群或熟人小群配一个“有人味儿”的微信 AI 助手，按网上教程拼装时常卡在几个具体问题上：
-
-1. **火山引擎新账号 TTS 403 报错**：AstrBot 内置的 `volcengine_tts` 仍使用旧版 `/api/v1/tts`，而火山引擎新开通的豆包语音合成 2.0 仅支持 V3 接口（`/api/v3/tts/unidirectional` + `seed-tts-2.0`）。本仓库提供现成兼容补丁 [patches/volcengine_tts_v3.py](patches/volcengine_tts_v3.py) 及一键应用脚本。
-2. **默认回复“AI 味太重”、语音刷屏**：默认人设容易长篇大论加 Markdown 排版，且开启 TTS 双输出时每句话既发字又念一遍。本仓库提供实测调优的**熟人口语短句人设模板**与 **25% 概率纯语音** 配置参考。
-3. **缺“看图识字”与“早安长图”**：纯文本模型（如 `deepseek-chat`）无法直接看图。本仓库采用 **DeepSeek（聊天 + 听语音 STT）+ 豆包视觉（图片转述 OCR）+ 豆包 V3（发语音）+ AnySearch（免 Key 联网）** 的低成本混搭方案，并附带可配置的多城早安长图生成与微信发送脚本 [scripts/family_morning_brief.py](scripts/family_morning_brief.py)。
-4. **手机切号导致微信机器人被踢下线**：整理了 macOS 免 Docker 运行 `agent-wechat` 与安卓手机「应用分身」常驻挂小号的实操避坑记录。
-
-> **定位说明**：本仓库是面向个人与家庭小群的**配置模板、适配补丁与早报工具套件**，核心机器人运行框架和微信协议能力来自上游优秀开源项目（见文末致谢）。
+1. **火山引擎豆包 TTS V3（`seed-tts-2.0`）兼容补丁**：AstrBot 内置的 `volcengine_tts` 仍指向旧版 `/api/v1/tts`，火山引擎新开通的豆包语音合成 2.0 应用会直接报 `3001 requested resource not granted`。本仓库提供兼容 V1/V3 的补丁 [patches/volcengine_tts_v3.py](patches/volcengine_tts_v3.py) 及自动备份安装脚本。
+2. **独立「多城每日早安长图」生成与推送脚本**：AstrBot 本体不包含早报长图功能。[scripts/family_morning_brief.py](scripts/family_morning_brief.py) 独立实现 Open-Meteo 多城实时天气 + Bing 中文民生 RSS + DeepSeek 文案 + Chrome Headless 自动裁切 Retina 2x 长图 + `wx` 自动发群与暖场提问。
+3. **跑通的低成本混搭配置与踩坑实录**：DeepSeek（聊天 + 听语音 STT）+ 豆包 V3（25% 概率纯语音不刷屏）+ 豆包视觉（图片转述 OCR）+ AnySearch（免 Key 联网）完整脱敏模板、去 AI 味口语人设，以及 macOS 免 Docker + 安卓「应用分身」常驻挂小号的避坑方案。
 
 ---
 
