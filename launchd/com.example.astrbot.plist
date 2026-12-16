@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>com.example.astrbot</string>
+  <key>WorkingDirectory</key>
+  <string>/path/to/astrbot-workspace</string>
+  <key>EnvironmentVariables</key>
+  <dict>
+    <key>PATH</key>
+    <string>/Users/YOUR_USER/.local/bin:/Users/YOUR_USER/.local/opt/node-current/bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin</string>
+  </dict>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/Users/YOUR_USER/.local/bin/astrbot</string>
+    <string>run</string>
+    <string>--port</string>
+    <string>6185</string>
+  </array>
+  <key>RunAtLoad</key>
+  <true/>
+  <key>KeepAlive</key>
+  <true/>
+  <key>StandardOutPath</key>
+  <string>/path/to/astrbot-workspace/logs/astrbot.log</string>
+  <key>StandardErrorPath</key>
+  <string>/path/to/astrbot-workspace/logs/astrbot.err.log</string>
+</dict>
+</plist>

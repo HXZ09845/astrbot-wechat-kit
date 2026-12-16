@@ -1,7 +1,8 @@
 # Roadmap
 
 ## Near-Term
-- [ ] Add macOS `launchd` plist template for automatic morning brief scheduling and daemon auto-restart on boot.
+- [x] Add macOS `launchd` plist templates for `wx serve` and `astrbot` daemon auto-restart on boot.
+- [ ] Add macOS `launchd` plist template for automatic morning brief scheduling.
 - [ ] Add lunar calendar (农历) and solar term (节气) calculation directly into `family_morning_brief.py`.
 - [ ] Add optional evening family chat digest script (only sends when daily group messages exceed a configurable threshold).
 - [ ] Support custom HTML poster themes (warm cream, dark editorial, elder extra-large font mode).

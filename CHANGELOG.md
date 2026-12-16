@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.1.1] - 2026-12-16
+
+### Added
+- macOS `launchd` LaunchAgent templates (`launchd/com.example.wechat-native.plist` and `launchd/com.example.astrbot.plist`) with explicit `PATH` configuration to keep both `wx serve` and `AstrBot` alive across restarts.
+- Troubleshooting notes in `README.md` for `6174` port drops, `launchd` `env: node: No such file or directory` errors, and preventing LLM hallucinations when asked to reply with voice.
+- Updated `config/persona_family.example.txt` with explicit voice-capability awareness.
+
 ## [0.1.0] - 2026-12-12
 
 ### Added

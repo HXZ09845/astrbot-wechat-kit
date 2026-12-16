@@ -127,7 +127,25 @@ python3 scripts/family_morning_brief.py --config morning_brief.json --out-dir ./
 
 ---
 
+### 6. macOS 系统级常驻保活（`launchd`，推荐）
+
+如果只在终端窗口手动运行 `wx serve` 和 `astrbot run`，一旦窗口关闭、工具重启或电脑重启，机器人就会离线。推荐使用 [launchd/](launchd/) 目录下的两份 `LaunchAgents` 模板实现开机自启与断线自动拉起：
+
+1. 将 `launchd/com.example.wechat-native.plist` 与 `launchd/com.example.astrbot.plist` 复制到 `~/Library/LaunchAgents/`，把里面的 `YOUR_USER`、`/path/to/wx`、`/path/to/astrbot-workspace` 替换为你的真实路径（注意保留 `EnvironmentVariables.PATH`，避免 `launchd` 找不到 `node`）。
+2. 加载并启动服务：
+
+```bash
+launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/com.example.wechat-native.plist
+launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/com.example.astrbot.plist
+```
+
+---
+
 ## 常见踩坑与排查
+
+- **机器人突然不回话了，怎么快速定位？**：先检查两个端口 `lsof -nP -iTCP:6174`（微信端）和 `lsof -nP -iTCP:6185`（AstrBot）。最常见原因是 `6174` 的 `wx serve` 进程退出了；改用上面的 `launchd` 常驻后可根治（且重启后会自动免扫码重连）。
+- **`launchd` 启动 `wx` 报错 `env: node: No such file or directory`**：`launchd` 默认不读取 shell 的 `~/.zshrc`，必须在 plist 的 `EnvironmentVariables.PATH` 中显式包含 `node` 所在目录（例如 `/opt/homebrew/bin` 或你的 nvm/node 路径）。
+- **喊“语音回答”时机器人却回“我发不出语音条啦”**：大模型本身不知道下游挂了 TTS，必须在人设里明确写清“你已具备发微信语音条能力，禁止说自己发不出语音”（已同步到 [config/persona_family.example.txt](config/persona_family.example.txt)）。
 
 - **扫码几分钟后被踢下线（`logged_out`, `serviceCode: -13 / -100`）**：微信电脑/协议端依附手机登录态。如果你扫完码把手机切回主号，机器人会自动联动退出。**解决**：用闲置旧手机或安卓手机自带的「应用分身」单独挂着小号不退出。
 - **WebChat 测试时没触发豆包语音**：AstrBot 的 TTS 仅在非流式回复时触发。在 WebChat 右上角「设置 → 聊天」关闭「流式输出」即可测出语音（微信端本身是非流式，不受此影响）。
@@ -147,6 +165,9 @@ astrbot-wechat-kit/
 │   ├── morning_brief.example.json      # 早安长图城市与发送配置模板
 │   ├── persona_family.example.txt      # 家人群去 AI 味口语人设模板
 │   └── server.example.toml             # agent-wechat-native 服务端配置模板
+├── launchd/
+│   ├── com.example.astrbot.plist       # macOS AstrBot 开机自启/常驻模板
+│   └── com.example.wechat-native.plist # macOS wx 微信端开机自启/常驻模板
 ├── patches/
 │   ├── volcengine_tts_v3.py            # AstrBot 火山引擎 TTS V3 兼容适配器
 │   └── apply_volcengine_v3_patch.py    # 补丁安装与备份脚本
